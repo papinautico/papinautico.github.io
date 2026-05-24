@@ -20,25 +20,15 @@ body {
   position:relative;
   overflow:hidden;
 }
-
-/* fondo con puntos */
 body::before {
   content:'';
   position:fixed;
   inset:0;
-  background-image: radial-gradient(rgba(200,169,110,0.06) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(200,169,110,0.05) 1px, transparent 1px);
   background-size: 32px 32px;
   pointer-events:none;
 }
-
-.container {
-  max-width:700px;
-  width:100%;
-  text-align:center;
-  position:relative;
-  z-index:1;
-}
-
+.container { max-width:800px; width:100%; text-align:center; position:relative; z-index:1; }
 .badge {
   display:inline-block;
   font-family:'JetBrains Mono', monospace;
@@ -50,40 +40,35 @@ body::before {
   margin-bottom:24px;
   letter-spacing:0.1em;
 }
-
 h1 {
   font-family:'Playfair Display', serif;
-  font-size:clamp(2rem, 6vw, 3.2rem);
+  font-size:clamp(2rem, 6vw, 3rem);
   font-weight:900;
   color:#e8e4dc;
   margin-bottom:12px;
   line-height:1.1;
 }
-
 h1 span { color:#c8a96e; }
-
 .subtitle {
   font-family:'JetBrains Mono', monospace;
   font-size:0.78rem;
   color:#6e6a62;
-  margin-bottom:56px;
+  margin-bottom:52px;
   letter-spacing:0.05em;
 }
-
 .cards {
   display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:20px;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
   margin-bottom:40px;
 }
-
-@media(max-width:520px) { .cards { grid-template-columns:1fr; } }
-
+@media(max-width:640px) { .cards { grid-template-columns:1fr; } }
+@media(max-width:900px) and (min-width:641px) { .cards { grid-template-columns:1fr 1fr; } }
 .card {
   background:#16161d;
   border:1px solid #2a2a38;
   border-radius:12px;
-  padding:32px 24px;
+  padding:28px 22px;
   text-decoration:none;
   color:inherit;
   display:flex;
@@ -94,80 +79,43 @@ h1 span { color:#c8a96e; }
   position:relative;
   overflow:hidden;
 }
-
 .card::before {
   content:'';
   position:absolute;
   top:0; left:0; right:0;
   height:2px;
-  background:linear-gradient(90deg, transparent, var(--accent-color), transparent);
+  background:linear-gradient(90deg, transparent, var(--c), transparent);
   opacity:0;
   transition:opacity .25s;
 }
-
-.card:hover {
-  border-color:var(--accent-color);
-  transform:translateY(-4px);
-  box-shadow:0 20px 40px rgba(0,0,0,0.4);
-}
-
+.card:hover { border-color:var(--c); transform:translateY(-4px); box-shadow:0 20px 40px rgba(0,0,0,0.4); }
 .card:hover::before { opacity:1; }
-
-.card-icon {
-  font-size:2rem;
-  margin-bottom:16px;
-}
-
+.card-icon { font-size:1.8rem; margin-bottom:14px; }
 .card-label {
   font-family:'JetBrains Mono', monospace;
-  font-size:0.6rem;
-  color:var(--accent-color);
+  font-size:0.58rem;
+  color:var(--c);
   letter-spacing:0.12em;
-  margin-bottom:8px;
+  margin-bottom:7px;
   opacity:0.8;
 }
-
-.card h2 {
-  font-family:'Playfair Display', serif;
-  font-size:1.3rem;
-  color:#e8e4dc;
-  margin-bottom:10px;
-  font-weight:700;
-}
-
-.card p {
-  font-size:0.82rem;
-  color:#6e6a62;
-  line-height:1.6;
-  flex:1;
-}
-
+.card h2 { font-family:'Playfair Display', serif; font-size:1.15rem; color:#e8e4dc; margin-bottom:9px; font-weight:700; }
+.card p { font-size:0.8rem; color:#6e6a62; line-height:1.6; flex:1; }
 .card-arrow {
-  margin-top:20px;
+  margin-top:18px;
   font-family:'JetBrains Mono', monospace;
-  font-size:0.72rem;
-  color:var(--accent-color);
+  font-size:0.7rem;
+  color:var(--c);
   display:flex;
   align-items:center;
   gap:6px;
 }
-
-.card-arrow::after {
-  content:'→';
-  transition:transform .2s;
-}
-
+.card-arrow::after { content:'→'; transition:transform .2s; }
 .card:hover .card-arrow::after { transform:translateX(4px); }
-
-.card-macro { --accent-color:#7eb8c8; }
-.card-algebra { --accent-color:#c8a96e; }
-
-.footer {
-  font-family:'JetBrains Mono', monospace;
-  font-size:0.62rem;
-  color:#3a3832;
-  letter-spacing:0.08em;
-}
+.c1 { --c:#7eb8c8; }
+.c2 { --c:#c8a96e; }
+.c3 { --c:#c87e9a; }
+.footer { font-family:'JetBrains Mono', monospace; font-size:0.62rem; color:#3a3832; letter-spacing:0.08em; }
 </style>
 </head>
 <body>
@@ -175,26 +123,30 @@ h1 span { color:#c8a96e; }
   <div class="badge">UNED · GRADO EN ECONOMÍA Y EMPRESA</div>
   <h1>Mis <span>materiales</span><br>de estudio</h1>
   <p class="subtitle">Selecciona la asignatura</p>
-
   <div class="cards">
-    <a class="card card-macro" href="https://papinautico.github.io/MACROECONOMIA">
+    <a class="card c1" href="https://papinautico.github.io/MACROECONOMIA">
       <div class="card-icon">📈</div>
       <div class="card-label">ASIGNATURA</div>
       <h2>Macroeconomía</h2>
       <p>Teoría, ejercicios resueltos, simulacros con cronómetro y banco de predicciones.</p>
       <div class="card-arrow">Abrir academia</div>
     </a>
-
-    <a class="card card-algebra" href="https://papinautico.github.io/ALGEBRA">
+    <a class="card c2" href="https://papinautico.github.io/ALGEBRA">
       <div class="card-icon">📐</div>
       <div class="card-label">ASIGNATURA</div>
       <h2>Álgebra Lineal</h2>
       <p>5 temas, ejercicios del libro, 6 exámenes reales con soluciones y simulacros.</p>
       <div class="card-arrow">Abrir academia</div>
     </a>
+    <a class="card c3" href="https://papinautico.github.io/ORGANISMOS">
+      <div class="card-icon">🌐</div>
+      <div class="card-label">ASIGNATURA</div>
+      <h2>Organismos Económicos</h2>
+      <p>Quiz interactivo con preguntas de todos los capítulos y los 6 exámenes reales.</p>
+      <div class="card-arrow">Abrir quiz</div>
+    </a>
   </div>
-
-  <div class="footer">papinautico · github pages · actualizado 2025</div>
+  <div class="footer">papinautico · github pages · 2025</div>
 </div>
 </body>
 </html>
